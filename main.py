@@ -47,6 +47,12 @@ Checklist:
 
 
 def main() -> None:
+    # Revision: recompute the worked example (filter Paid, dedupe, sort)
+    # so the spill shown can never drift from the input rows.
+    rows = [("Ana", "Paid"), ("Ben", "Pending"), ("Ana", "Paid"),
+            ("Cy", "Paid"), ("Ben", "Paid")]
+    spill = sorted({name for name, status in rows if status == "Paid" and name})
+    assert spill == ["Ana", "Ben", "Cy"], spill
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     assert ENTRY.strip()
     os.makedirs("/output", exist_ok=True)
